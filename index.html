@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shervirala Navadeep's terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--desk:#c9d6ea;--win:#fdfdff;--ink:#1c2340;--soft:#5a6385;--hi:#3b45c4;--bar:#e6eaf5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--desk:#14172b;--win:#1e2240;--ink:#e8eaff;--soft:#a3a9d0;--hi:#ffc857;--bar:#2a2f55}}
+:root[data-theme="dark"]{color-scheme:dark;--desk:#14172b;--win:#1e2240;--ink:#e8eaff;--soft:#a3a9d0;--hi:#ffc857;--bar:#2a2f55}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;padding:12px;background:var(--desk);color:var(--ink);font:15px/1.6 "IBM Plex Mono",ui-monospace,monospace;display:flex;justify-content:center}
+main{width:100%;max-width:760px;height:100%;background:var(--win);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--bar);padding:10px 16px;color:var(--soft)}
+#out{flex:1;overflow-y:auto;padding:16px;overflow-wrap:anywhere}
+h1{font-size:clamp(28px,8vw,48px);line-height:1.15;margin:0 0 8px}
+p{margin:0 0 10px;white-space:pre-wrap}
+.cmd{color:var(--hi);font-weight:600;margin-top:18px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px}
+button{font:inherit;background:var(--bar);color:var(--ink);border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+form{display:flex;gap:8px;padding:8px 16px 14px;color:var(--hi)}
+input{flex:1;min-width:0;font:inherit;font-size:16px;background:none;color:var(--ink);border:0;border-bottom:2px solid var(--hi)}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header>visitor@navadeep: ~</header>
+<div id="out" aria-live="polite">
+<h1>Hi, I'm Shervirala Navadeep.</h1>
+<p>I'm a BCA student specializing in data science.
+Tap a command below, or type one.</p>
+</div>
+<nav></nav>
+<form><label for="in">$</label><input id="in" autocomplete="off" autocapitalize="off" placeholder="type help"></form>
+</main>
+<script>
+const data = {
+  about: "I'm pursuing a Bachelor of Computer Applications with a specialization in data science.",
+  skills: "Python\nMachine learning\nMySQL",
+  projects: "1. Derma: Skin Cancer Detection System\nA machine learning system to detect skin cancer from skin images. I processed image data, trained a model to classify skin conditions and tested its predictions on sample images.\nTools: Python, machine learning\n\n2. Library Management System\nManages book details and user records, including issuing and returning books.\nTools: Python, MySQL",
+  education: "Bachelor of Computer Applications (pursuing)\nSpecialization: Data Science",
+  contact: "Email: sherviralanavadeep@gmail.com\nLinkedIn: linkedin.com/in/shervirala-navadeep-299448354"
+};
+const out = document.getElementById("out"), input = document.getElementById("in");
+function line(text, cls) {
+  const p = document.createElement("p");
+  p.textContent = text;
+  if (cls) p.className = cls;
+  out.appendChild(p);
+  return p;
+}
+function run(raw) {
+  const c = raw.trim().toLowerCase();
+  if (!c) return;
+  if (c === "clear") { out.textContent = ""; return; }
+  const head = line("$ " + c, "cmd");
+  if (Object.hasOwn(data, c)) line(data[c]);
+  else if (c === "help") line("Commands: " + Object.keys(data).join(", ") + ", clear");
+  else line("Unknown command. Type help to see the list.");
+  out.scrollTop = head.offsetTop - out.offsetTop - 8;
+}
+[...Object.keys(data), "clear"].forEach(k => {
+  const b = document.createElement("button");
+  b.textContent = k;
+  b.onclick = () => run(k);
+  document.querySelector("nav").appendChild(b);
+});
+document.querySelector("form").onsubmit = e => { e.preventEvent(); run(input.value); input.value = ""; };
+</script>
+</body>
+</html>
