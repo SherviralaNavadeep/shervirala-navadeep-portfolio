@@ -68,7 +68,7 @@ function run(raw) {
   b.onclick = () => run(k);
   document.querySelector("nav").appendChild(b);
 });
-document.querySelector("form").onsubmit = e => { e.preventEvent(); run(input.value); input.value = ""; };
+document.querySelector("form").onsubmit = e => { e.preventDefault(); run(input.value); input.value = ""; };
 </script>
 </body>
 </html>
